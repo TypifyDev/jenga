@@ -40,6 +40,10 @@ data BackendRoute :: * -> * where
   Api_ResetPassword  :: BackendRoute ()
   Api_Email :: BackendRoute ()
   Api_RobotsTxt :: BackendRoute ()
+  -- | Mount point for the typed servant API. Captures the full
+  -- remaining path as 'PageName' so servant can do its own routing
+  -- on top. See 'Common.ServantApi'.
+  BackendRoute_ServantApi :: BackendRoute PageName
 -- | We have other landing pages, so this is our main one
 data MainLandingRoute :: * -> * where
   AboutUs :: MainLandingRoute ()
@@ -74,6 +78,7 @@ fullRouteEncoder = mkFullRouteEncoder
       Api_Email -> plainR "email"
       Api_Login -> plainR "authenticate"
       Api_ResetPassword -> plainR "resetApi"
+      BackendRoute_ServantApi -> PathSegment "sapi" Cat.id
       LandingBase -> PathEnd $ unitEncoder mempty
       BackendRoute_Missing -> PathSegment "land" $ unitEncoder mempty
       BackendRoute_Listen -> PathSegment "listen" $ unitEncoder mempty

@@ -42,6 +42,7 @@ library
                , rhyolite-account-types
                , reflex-dom-core
                , semimap
+               , servant
                , signed-data
                , template-haskell
                , haskell-src-meta
@@ -61,6 +62,7 @@ library
       Common.Request
       Common.Route
       Common.Schema
+      Common.ServantApi
       Common.Types
       Common.View
 

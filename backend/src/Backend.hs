@@ -13,9 +13,12 @@ module Backend where
 import Common.Schema (Db)
 import Common.Route
 import qualified Backend.Workers.SendEmail
+import Backend.Servant (servantServer)
 import Backend.Websockets.Notify (notifyHandler)
 import Backend.Websockets.Request (requestHandler)
 import Backend.Websockets.View (fullQueryHandler)
+import Common.ServantApi (servantApi)
+import qualified Servant.Server as Servant
 import Backend.Config
 import Backend.DB.Migrations
 
@@ -257,6 +260,11 @@ backendRun = \serve -> Cfg.getConfigs >>= flip runConfigsT do
         Api_RobotsTxt :/ () -> do
           Snap.modifyResponse $ Snap.setContentType "text/plain"
           Snap.writeText "User-agent: *\nAllow: /"
+        BackendRoute_ServantApi :/ _ ->
+          -- mount the typed servant API. obelisk has already verified the
+          -- /sapi prefix; servant routes over the remainder of the request
+          -- path as snap sees it.
+          Servant.serveSnap servantApi servantServer
 -- -- Build a welcome letter as HTML through Reflex
 -- chooseWelcomeLetter :: UserType -> Auth.ResetPassword.PasswordState -> (Auth.ResetPassword.Subject, StaticWidget x ())
 -- chooseWelcomeLetter userType passState = case (passState, userType) of

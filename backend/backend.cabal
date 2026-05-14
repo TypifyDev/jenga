@@ -88,6 +88,8 @@ library
                , scrappy-requests
                , semialign
                , semimap
+               , servant
+               , servant-snap
                , signed-data
                , signed-data-clientsession
                , snap
@@ -113,6 +115,7 @@ library
 
   exposed-modules:
     Backend
+    Backend.Servant
     RhyConcurrent
     Backend.Config
     Backend.Types
