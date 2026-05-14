@@ -62,7 +62,10 @@ library
                , reflex
                , reflex-dom
                , reflex-dom-echarts
+               , reflex-dom-jsaddle-streaming
                , reflex-classhss
+               , servant
+               , servant-jsaddle
                , rhyolite-account-types
                , rhyolite-common
                , rhyolite-frontend
@@ -91,6 +94,7 @@ library
     Frontend.Auth.RequestPasswordReset
     Frontend.Auth.ResetPassword
     Frontend.Auth.Signup
+    Frontend.ServantDemo
   ghc-options: -Wall -O -fno-show-valid-hole-fits
                -- unsafe code
                -Wincomplete-record-updates -Wincomplete-uni-patterns -Wpartial-fields

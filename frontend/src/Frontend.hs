@@ -10,6 +10,7 @@ import Frontend.Auth.Login
 import Frontend.Auth.Signup
 import Frontend.Auth.ResetPassword
 import Frontend.Auth.RequestPasswordReset
+import Frontend.ServantDemo (servantStreamDemo)
 
 import Common.Route
 import Common.View (JengaApp)
@@ -161,6 +162,7 @@ appRouter cfg mAuthCookie = cssContext $ do
       pure never
     FrontendRoute_Main -> do
       el "h1" $ text "Welcome to Jenga!"
+      servantStreamDemo
       -- `prerender` and `prerender_` let you choose a widget to run on the server
       -- during prerendering and a different widget to run on the client with
       -- JavaScript. The following will generate a `blank` widget on the server and
