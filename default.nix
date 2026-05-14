@@ -97,6 +97,19 @@ project ./. ({ pkgs, hackGet, ... }@args:
           backend = haskellLib.overrideCabal super.backend {
             enableSeparateDataOutput = false;
           };
+
+          # gs/jenga-servant: bring in our three servant packages from
+          # TypifyDev forks as packed thunks. doJailbreak relaxes
+          # servant-snap's `servant >= 0.20` to accept nixpkgs-pinned
+          # servant 0.19; dontCheck skips the test suites (servant-snap's
+          # tests pull in hspec-snap 1.0.3.0 whose aeson/lens/hspec bounds
+          # reject the modern versions in this set).
+          servant-snap =
+            dontCheck (doJailbreak (self.callCabal2nix "servant-snap" (hackGet ./thunks/servant-snap) {}));
+          servant-jsaddle =
+            dontCheck (doJailbreak (self.callCabal2nix "servant-jsaddle" (hackGet ./thunks/servant-jsaddle) {}));
+          reflex-dom-jsaddle-streaming =
+            dontCheck (doJailbreak (self.callCabal2nix "reflex-dom-jsaddle-streaming" (hackGet ./thunks/reflex-dom-jsaddle-streaming) {}));
         });
       staticFiles = {
         staticAssets = {
