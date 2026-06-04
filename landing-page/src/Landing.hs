@@ -60,7 +60,7 @@ selectLandingPage r = case r of
         let output =
               unTemplate
               (Map.fromList
-                [( "readme", T.unpack x)
+                [( "readme", x)
                 , ("style", styleEl $ mconcat
                     [ "body { background-color: #00B9DA; }"
                     , "pre { background-color: white; }"
@@ -70,7 +70,7 @@ selectLandingPage r = case r of
                 ]
               )
               "<html><head>{{::=style}}</head><body>{{::=readme}}</body></html>"
-        writeText $ T.pack output
+        writeText output
   BlogR :/ blogRoute -> case blogRoute of
     FirstProgram :/ () ->
       serve $(markdownRoute (BlogR :/ FirstProgram :/ ()) firstProgramMd)
